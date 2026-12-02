@@ -39,7 +39,7 @@ body{background:radial-gradient(ellipse at 75% 0%,#173b65 0%,#0a1b31 38%,#071426
 
 /* Ambient moving security telemetry behind the page content */
 .site-matrix{position:fixed;inset:0;width:100vw;height:100vh;z-index:0;overflow:hidden;pointer-events:none;opacity:.105;color:#70c99c;font:clamp(9px,.75vw,12px)/1.85 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 93%,transparent)}
-.site-matrix pre{display:block;width:100%;min-height:200vh;margin:0;padding:0 2vw;white-space:pre-wrap;overflow-wrap:anywhere;transform:translate3d(0,-50%,0);animation:siteTelemetryFlow 16s linear infinite alternate;will-change:transform}
+.site-matrix pre{display:block;width:100%;min-height:200vh;margin:0;padding:0 2vw;white-space:pre-wrap;overflow-wrap:anywhere;transform:translate3d(0,-50%,0);animation:siteTelemetryFlow 5s ease-in-out infinite alternate;will-change:transform}
 @keyframes siteTelemetryFlow{from{transform:translate3d(0,-50%,0)}to{transform:translate3d(0,0,0)}}
 body>*:not(.site-matrix):not(.profile-terminal):not(.terminal-launcher){position:relative;z-index:1}
 .terminal-matrix{opacity:.23}
