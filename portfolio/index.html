@@ -25,6 +25,28 @@ body{background:radial-gradient(ellipse at 75% 0%,#173b65 0%,#0a1b31 38%,#071426
 .life-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:32px}.life-card{border:1px solid #2d4e70;border-radius:12px;padding:22px;background:linear-gradient(145deg,#112b49,#0b1e34);min-height:175px;transition:transform .2s,border-color .2s}.life-card:hover{transform:translateY(-4px);border-color:#76bfff}.life-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#1c5688,#15314e);font-size:23px;margin-bottom:16px}.life-photo{display:block;width:100%;height:190px;object-fit:cover;object-position:center;border-radius:8px;margin-bottom:16px}.life-card h3{font-size:15px;margin:0 0 6px;color:#eef6ff}.life-card p{font-size:11px;line-height:1.7;color:#afc3dc;margin:0}
 @media(max-width:600px){.life-grid{grid-template-columns:1fr}.nav{background:rgba(7,20,38,.9)}.links{background:#0d223a;border-color:#345779}.links a{color:#e1edfc}}
 
+
+/* Capability cards: clear icon hierarchy and consistent alignment */
+.capability-grid{gap:14px;padding:25px 0;border:0}
+.capability-card{min-width:0;min-height:126px;display:flex;align-items:center;gap:15px;padding:19px;border:1px solid #3c6288;border-radius:13px;background:linear-gradient(145deg,rgba(21,55,88,.96),rgba(10,30,51,.96));box-shadow:0 12px 30px #020b1766;transition:transform .2s,border-color .2s}
+.capability-card:hover{transform:translateY(-4px);border-color:#91ccff}
+.capability-card .cap-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border:1px solid #5484b0;border-radius:12px;background:linear-gradient(145deg,#1d5686,#123657);font-size:23px}
+.capability-card>div{min-width:0;display:flex;flex-direction:column;gap:4px}
+.capability-card strong{font-size:22px;line-height:1.1;color:#91ccff;letter-spacing:.02em}
+.capability-card small{font-size:11px;line-height:1.5;color:#d0e0f2}
+@media(max-width:850px){.capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.capability-card{border-right:1px solid #3c6288;padding:16px}}
+@media(max-width:520px){.capability-grid{grid-template-columns:1fr 1fr;gap:9px}.capability-card{min-height:112px;padding:12px;gap:10px}.capability-card .cap-icon{width:38px;height:38px;flex-basis:38px;font-size:19px}.capability-card strong{font-size:18px}.capability-card small{font-size:10px}}
+
+/* Ambient moving security telemetry behind the page content */
+.site-matrix{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.075;color:#70c99c;font:10px/2 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
+.site-matrix pre{margin:0;padding:0 3vw;transform:translateY(-48%);animation:siteTelemetryFlow 38s linear infinite}
+@keyframes siteTelemetryFlow{from{transform:translateY(-48%)}to{transform:translateY(0)}}
+body>*:not(.site-matrix){position:relative;z-index:1}
+.terminal-matrix{opacity:.23}
+.terminal-body{background:rgba(3,9,6,.48)}
+@media(max-width:600px){.site-matrix{opacity:.045}.terminal-matrix{opacity:.16}}
+@media(prefers-reduced-motion:reduce){.site-matrix pre{animation:none;transform:none}}
+
 /* Compact visual markers for the technical disciplines */
 .skilltags span{display:inline-flex;align-items:center;gap:8px;border-radius:7px;padding:9px 12px;font-size:10px;letter-spacing:.025em}
 .skilltags span:before{font-size:15px;line-height:1}
@@ -502,10 +524,27 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
 </style>
 </head>
 <body>
+<div class="site-matrix" aria-hidden="true"><pre>[ SYSTEM TELEMETRY ]  0x41 0x49 0x53 0x45 0x43  ::  SECURE CHANNEL ACTIVE
+[+] loading security modules .............. OK
+AUTH FLOW  →  TOKEN VALIDATION  →  POLICY CHECK  →  ACCESS DECISION
+01001010 10110101 11001010 00110101 11100010 01010101 10100101
+[+] application surface mapped ............ COMPLETE
+SAST :: DAST :: SCA :: API :: MOBILE :: WEB :: CLOUD :: AI/LLM
+TLS handshake ............ VERIFIED     CERT chain ............ VALID
+[!] prompt injection surface .............. UNDER REVIEW
+RAG RETRIEVAL  ::  CHUNK → EMBEDDING → VECTOR SEARCH → CONTEXT
+10101001 00110101 01001010 11001100 01010110 00101101 10101010
+[+] model interface inventory ............. COMPLETE
+INPUT VALIDATION :: AUTHORIZATION :: RATE LIMIT :: OUTPUT FILTER
+PACKET FLOW  192.0.2.10 → 198.51.100.7  [SIMULATED / RESERVED ADDRESSES]
+[+] integrity check ....................... PASS
+THREAT MODEL :: ATTACK PATH :: CONTROL :: EVIDENCE :: REMEDIATION
+0x7ffd2a 0x00ff12 0xab90cd 0x41 0x49 0x53 0x45 0x43
+[+] telemetry stream active ............... DEMO MODE ONLY</pre></div>
 <header class="nav shell"><a class="brand" href="#top"><span class="mark">GT</span><span>GAJANAN <b>TAYDE</b></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu ☰</button><nav class="links" id="site-nav"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Selected Work</a><a href="#writing">Writing</a><a href="#credentials">Credentials</a><a class="navcta" href="#contact">Let’s connect ↗</a></nav></header>
 <main id="top">
 <section class="hero shell"><div><div class="role-line"><span class="role-chip"><span class="role-icon" aria-hidden="true">🛡️</span>Application Security</span><span class="role-chip"><span class="role-icon" aria-hidden="true">🤖</span>AI Security &amp; Red Teaming</span><span class="role-chip"><span class="role-icon" aria-hidden="true">🔬</span>Security Research</span></div><h1>Securing what’s<br><em>next.</em></h1><p class="lede">I’m Gajanan Tayde, an AI Security Engineer focused on adversarial testing, LLM and agent security, and building practical security capabilities for the systems shaping tomorrow.</p><div class="actions"><a class="btn primary" href="#work">Explore my work ↗</a><a class="btn secondary" href="https://www.linkedin.com/in/gajanantayde/" target="_blank" rel="noopener">LinkedIn profile ↗</a></div><div class="meta"><span><i class="dot">●</i>BENGALURU, INDIA</span><span>AI RED TEAMING & APPSEC</span></div></div><div class="art" aria-label="Profile portrait"><img src="assets/gajanan-profile.jpg" alt="Gajanan Tayde" width="400" height="400" loading="eager" decoding="async"><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orbit o1"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="float f1">AI SECURITY <b>01</b></div><div class="float f2">◉ RESEARCH, COMMUNITY</div></div><div class="bottom"><span>01 / PROFILE</span><span>CURIOSITY → RESEARCH → RESILIENCE</span><span>SCROLL TO EXPLORE ↓</span></div></section>
-<section class="metrics shell"><div class="metric"><strong>AI</strong><small>AI and LLM security<br>across model types</small></div><div class="metric"><strong>WEB</strong><small>Web application<br>security testing</small></div><div class="metric"><strong>MOBILE</strong><small>Mobile application<br>security testing</small></div><div class="metric"><strong>ML</strong><small>AI and machine learning<br>application security</small></div></section>
+<section class="metrics shell capability-grid"><article class="metric capability-card"><span class="cap-icon" aria-hidden="true">🤖</span><div><strong>AI</strong><small>AI and LLM security<br>across model types</small></div></article><article class="metric capability-card"><span class="cap-icon" aria-hidden="true">🌐</span><div><strong>WEB</strong><small>Web application<br>security testing</small></div></article><article class="metric capability-card"><span class="cap-icon" aria-hidden="true">📱</span><div><strong>MOBILE</strong><small>Mobile application<br>security testing</small></div></article><article class="metric capability-card"><span class="cap-icon" aria-hidden="true">🧠</span><div><strong>ML</strong><small>AI and machine learning<br>application security</small></div></article></section>
 <section class="section shell" id="about"><div class="two"><div class="heading"><div class="eyebrow">02 / THE PERSON</div><h2>Security is a practice.<br><em>Curiosity is the engine.</em></h2></div><div class="aboutbody"><p class="large">My work sits at the intersection of traditional application security and emerging AI risk. I test how systems behave under pressure, from web and mobile applications to multimodal models, retrieval pipelines and AI agents.</p><p>I combine hands-on offensive testing with practical governance and engineering context. The goal is not just to identify weaknesses, but to make findings understandable, actionable and useful to the teams building and operating these systems.</p><div class="inline-links"><a href="https://medium.com/@gajanan1303" target="_blank" rel="noopener">Read my writing ↗</a><a href="https://github.com/Gajanan108" target="_blank" rel="noopener">Explore GitHub ↗</a></div></div></div></section>
 <section class="band section" id="experience"><div class="shell"><div class="heading"><div class="eyebrow">03 / PROFESSIONAL EXPERIENCE</div><h2>Building security into<br><em>complex systems.</em></h2><p>Enterprise application security, AI/LLM security assessments and security enablement.</p></div><div class="timeline">
 <article class="job"><div class="date">FEB 2025, PRESENT</div><div><h3>Application Security Specialist</h3><div class="company">Standard Chartered Bank <span>, Bengaluru, India</span></div><ul><li>Conduct adversarial security testing of enterprise AI/LLM systems across text, vision, audio, embeddings, TTS, OCR and code-generation use cases.</li><li>Assess prompt injection, jailbreaks, RAG poisoning, AI-agent and skill security, insecure tool use and AI supply-chain risks.</li><li>Use Garak, PyRIT, Promptfoo and IBM ART/Foolbox for model and application testing, including white-box adversarial robustness assessments where applicable.</li><li>Produce audit-ready findings mapped to frameworks including MITRE ATLAS and OWASP LLM Top 10; contribute to internal AI security playbooks and governance.</li><li>Work across AI models and AI-powered applications, covering multiple modalities and use cases.</li></ul><div class="tags"><span>AI RED TEAMING</span><span>LLM SECURITY</span><span>MITRE ATLAS</span><span>ADVERSARIAL ML</span></div></div></article>
@@ -589,7 +628,16 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
 
 <div class="profile-terminal is-open" id="profile-terminal" aria-label="Interactive security profile terminal">
  <div class="terminal-title"><span class="terminal-lights"><i></i><i></i><i></i></span><span>gajanan@security-profile:~</span><button type="button" class="terminal-close" id="terminal-close" aria-label="Collapse terminal">−</button></div>
- <div class="terminal-matrix" aria-hidden="true"><pre>01001010 10110101 11001010\n[+] session initialized\n0x7ffd2a 0x00ff12 0xab90cd\nTRANSFER :: 192.0.2.10 → 198.51.100.7\nTLS handshake ........ OK\nENUMERATING MODULES ...\n10101001 00110101 01001010\n[+] checksum verified\nPACKET FLOW :: SIMULATED\nACCESS REVIEW ........ PASS\n0x41 0x49 0x53 0x45 0x43\nSYNC :: COMPLETE</pre></div><div class="terminal-body"><div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> whoami</div>
+ <div class="terminal-matrix" aria-hidden="true"><pre>[+] initializing profile session .......... OK
+ENUMERATING SECURITY DOMAINS ............. COMPLETE
+SAST / DAST / SCA / MAST / API / WEB / MOBILE
+01001010 10110101 11001010 00110101 11100010
+AI MODEL SURFACE :: TEXT / VISION / AUDIO / OCR
+PROMPT INJECTION .......... CHECKED IN DEMO
+RAG PIPELINE :: RETRIEVAL → CONTEXT → RESPONSE
+TLS handshake ............ VERIFIED
+0x7ffd2a 0x00ff12 0xab90cd 0x41 0x49 0x53 0x45 0x43
+[+] profile inventory complete ........... PASS</pre></div><div class="terminal-body"><div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> whoami</div>
  <div class="term-green">Gajanan Tayde</div><div class="term-muted">Application Security | AI Security | Research</div>
  <div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> ./show-skills.sh</div>
  <div class="term-green">[+] Security capabilities found</div>
