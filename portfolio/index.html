@@ -427,6 +427,21 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
 .life-card:first-child .life-photo{object-position:center 8%}
 @media(max-width:600px){.role-chip{font-size:9px;padding:7px 10px}.btn{border-width:3px}}
 
+
+/* Section labels use outlined icon pills instead of dash accents */
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:8px 13px;border:2px solid #d9edff;border-radius:999px;color:#d9edff;background:linear-gradient(145deg,#173a5d,#102944);font-size:11px;letter-spacing:.09em;line-height:1.2}
+.eyebrow:before{content:"✦";width:auto;height:auto;background:none;color:#8bc9ff;font-size:15px}
+.heading h2,.skills h2,.community h2,.footer h2{font-size:clamp(42px,5.2vw,62px)}
+.btn{border:3px solid #fff;box-shadow:none!important}
+.btn:hover,.btn:active{box-shadow:none!important}
+.primary,.secondary{border-color:#fff}
+.navcta{border:2px solid #fff;box-shadow:none}
+.life-photo{height:220px;object-fit:cover}
+.life-card:first-child .life-photo{object-position:center 8%}
+.mridangam-photo{object-position:center 43%}
+.teaching-photo{object-position:center 36%}
+@media(max-width:600px){.eyebrow{font-size:9px;padding:7px 10px}.heading h2,.skills h2,.community h2,.footer h2{font-size:clamp(37px,10vw,46px)}}
+
 </style>
 </head>
 <body>
@@ -478,8 +493,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
 <section class="section shell community"><div class="communitybox"><div><div class="eyebrow">08 / COMMUNITY & CREATION</div><h2>Knowledge grows<br>when it is <em>shared.</em></h2><p>Beyond security engineering, I contribute to community initiatives, publish practical AI security writing, create technical learning content and explore teaching through music.</p></div><div class="communitylinks"><a href="https://www.senafoundation.org/about-us-advanced/" target="_blank" rel="noopener"><span><b>SENA Foundation</b><small>Volunteer, Community initiatives</small></span>↗</a><a href="https://aisec.university/blog/most-secure-ai-feature-no-ai" target="_blank" rel="noopener"><span><b>AI Security Community</b><small>Published: The Most Secure AI Feature? No AI</small></span>↗</a><a href="https://www.youtube.com/channel/UCVd3kFC2y385jd11KKJuH2g" target="_blank" rel="noopener"><span><b>Technical YouTube</b><small>Cybersecurity & technology content</small></span>↗</a><a href="https://www.youtube.com/@Bhakt1Verse/playlists" target="_blank" rel="noopener"><span><b>Bhakt1Verse</b><small>Music teaching & devotional playlists</small></span>↗</a><a href="https://topmate.io/gajanantayde" target="_blank" rel="noopener"><span><b>Topmate</b><small>Connect and learn together</small></span>↗</a></div></div></section>
 <section class="section shell" id="beyond-security"><div class="heading"><div class="eyebrow">09 / BEYOND SECURITY</div><h2>Different instruments.<br><em>One curious mind.</em></h2><p>Some of my favourite ways to learn, create and share, from volunteering and music to teaching and video content.</p></div><div class="life-grid">
 <article class="life-card"><img class="life-photo" src="assets/sena-volunteer.jpg" alt="Volunteering with SENA Foundation"><h3>Volunteering with SENA Foundation</h3><p>Taking part in community initiatives and supporting people through volunteer work.</p></article>
-<article class="life-card"><div class="life-icon" aria-hidden="true">🥁</div><h3>Learning the mridangam</h3><p>Learning rhythm and devotional music through the mridangam.</p></article>
-<article class="life-card"><div class="life-icon" aria-hidden="true">📚</div><h3>Teaching values to students</h3><p>Sharing simple lessons on values with students through activities and conversations.</p></article>
+<article class="life-card"><img class="life-photo mridangam-photo" src="assets/mridangam.jpg" alt="Playing the mridangam" loading="lazy"><h3>Learning the mridangam</h3><p>Learning rhythm and devotional music through the mridangam.</p></article>
+<article class="life-card"><img class="life-photo teaching-photo" src="assets/teaching-values.jpg" alt="Teaching students about values" loading="lazy"><h3>Teaching values to students</h3><p>Sharing simple lessons on values with students through activities and conversations.</p></article>
 </div></section></main>
 <footer class="footer shell" id="contact"><div class="eyebrow">10 / CONTACT</div><div class="footermain"><div><h2>Let’s make systems<br><em>more resilient.</em></h2></div><div><p>For professional conversations, collaboration and knowledge exchange.</p><a class="btn primary" href="https://www.linkedin.com/in/gajanantayde/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a><a class="txt" href="https://topmate.io/gajanantayde" target="_blank" rel="noopener">Find me on Topmate ↗</a></div></div><div class="footerbottom"><a class="brand" href="#top"><span class="mark">GT</span><span>GAJANAN <b>TAYDE</b></span></a><span>© 2026 Gajanan Tayde</span><a href="#top">BACK TO TOP ↑</a></div></footer>
 
