@@ -513,6 +513,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
 .profile-terminal.is-open{opacity:1;transform:translateY(0) scale(1)}
 .profile-terminal:not(.is-open){opacity:0;transform:translateY(12px) scale(.98);pointer-events:none}
 .terminal-body{position:relative;z-index:1;background:rgba(3,9,6,.64);text-shadow:0 1px 3px #000}
+.terminal-animated-line{animation:terminalLineDrop .42s cubic-bezier(.2,.75,.25,1) both}
+@keyframes terminalLineDrop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.terminal-animated-line{animation:none}}
 .terminal-matrix{position:absolute;inset:35px 0 0;overflow:hidden;pointer-events:none;opacity:.13;color:#45e889;font:9px/1.85 ui-monospace,monospace;white-space:pre}
 .terminal-matrix pre{margin:0;padding:8px 12px;transform:translateY(-35%);animation:terminalDataFlow 24s linear infinite}
 @keyframes terminalDataFlow{from{transform:translateY(-35%)}to{transform:translateY(0)}}
@@ -637,16 +640,7 @@ PROMPT INJECTION .......... CHECKED IN DEMO
 RAG PIPELINE :: RETRIEVAL → CONTEXT → RESPONSE
 TLS handshake ............ VERIFIED
 0x7ffd2a 0x00ff12 0xab90cd 0x41 0x49 0x53 0x45 0x43
-[+] profile inventory complete ........... PASS</pre></div><div class="terminal-body"><div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> whoami</div>
- <div class="term-green">Gajanan Tayde</div><div class="term-muted">Application Security | AI Security | Research</div>
- <div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> ./show-skills.sh</div>
- <div class="term-green">[+] Security capabilities found</div>
- <div class="term-result">SAST · DAST · SCA · MAST · VAPT</div><div class="term-result">API Security · Web · Mobile</div>
- <div class="term-result">LLM Security · AI Red Teaming</div><div class="term-result">Garak · PyRIT · Promptfoo · IBM ART</div>
- <div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> nmap --profile skills</div>
- <div class="term-red">[!] Demo mode: no network scan executed</div><div class="term-green">[+] Profile inventory complete</div>
- <div class="terminal-line terminal-last"><span class="term-prompt">gajanan@profile:~$</span> <span class="terminal-cursor"></span></div>
- <div class="term-note">Simulated terminal animation for visual effect. No live scans or data transfers.</div></div>
+[+] profile inventory complete ........... PASS</pre></div><div class="terminal-body" id="terminal-output" aria-live="polite"><div class="terminal-note-placeholder"></div></div>
 </div>
 <button class="terminal-launcher" id="terminal-launcher" type="button" aria-controls="profile-terminal" aria-expanded="false"><span>$_</span> Open security terminal</button>
 
@@ -670,6 +664,70 @@ TLS handshake ............ VERIFIED
   const terminal = document.getElementById('profile-terminal');
   const terminalLauncher = document.getElementById('terminal-launcher');
   const terminalClose = document.getElementById('terminal-close');
+  const terminalOutput = document.getElementById('terminal-output');
+  let terminalRun = 0;
+  const runTerminal = () => {
+    if (!terminalOutput) return;
+    const runId = ++terminalRun;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    terminalOutput.innerHTML = '';
+    const sleep = ms => new Promise(resolve => setTimeout(resolve, reducedMotion ? 0 : ms));
+    const addLine = (className, text) => {
+      const line = document.createElement('div');
+      line.className = className + ' terminal-animated-line';
+      line.textContent = text;
+      terminalOutput.appendChild(line);
+      return line;
+    };
+    const typeCommand = async command => {
+      const line = document.createElement('div');
+      line.className = 'terminal-line terminal-animated-line';
+      const prompt = document.createElement('span');
+      prompt.className = 'term-prompt';
+      prompt.textContent = 'gajanan@profile:~$ ';
+      const typed = document.createElement('span');
+      line.append(prompt, typed);
+      terminalOutput.appendChild(line);
+      for (const character of command) {
+        if (runId !== terminalRun) return false;
+        typed.textContent += character;
+        await sleep(48);
+      }
+      return runId === terminalRun;
+    };
+    const play = async () => {
+      const groups = [
+        {command:'whoami', lines:[['term-green','Gajanan Tayde'],['term-muted','Application Security | AI Security | Research']]},
+        {command:'./show-skills.sh', lines:[['term-green','[+] Security capabilities found'],['term-result','SAST · DAST · SCA · MAST · VAPT'],['term-result','API Security · Web · Mobile'],['term-result','LLM Security · AI Red Teaming'],['term-result','Garak · PyRIT · Promptfoo · IBM ART']]},
+        {command:'nmap --profile skills', lines:[['term-red','[!] Demo mode: no network scan executed'],['term-green','[+] Profile inventory complete']]}
+      ];
+      for (const group of groups) {
+        if (!await typeCommand(group.command)) return;
+        await sleep(360);
+        for (const [kind, value] of group.lines) {
+          if (runId !== terminalRun) return;
+          addLine(kind, value);
+          await sleep(420);
+        }
+        await sleep(300);
+      }
+      if (runId !== terminalRun) return;
+      const last = document.createElement('div');
+      last.className = 'terminal-line terminal-last terminal-animated-line';
+      const prompt = document.createElement('span');
+      prompt.className = 'term-prompt';
+      prompt.textContent = 'gajanan@profile:~$ ';
+      const cursor = document.createElement('span');
+      cursor.className = 'terminal-cursor';
+      last.append(prompt, cursor);
+      terminalOutput.appendChild(last);
+      const note = document.createElement('div');
+      note.className = 'term-note';
+      note.textContent = 'Simulated terminal animation for visual effect. No live scans or data transfers.';
+      terminalOutput.appendChild(note);
+    };
+    play();
+  };
   const setTerminalOpen = open => {
     if (!terminal || !terminalLauncher) return;
     terminal.classList.toggle('is-open', open);
@@ -677,9 +735,9 @@ TLS handshake ............ VERIFIED
     terminalLauncher.innerHTML = '<span>$_</span> Show security terminal';
     terminalLauncher.hidden = open;
   };
-  if (terminalLauncher) terminalLauncher.addEventListener('click', () => setTerminalOpen(true));
+  if (terminalLauncher) terminalLauncher.addEventListener('click', () => { setTerminalOpen(true); runTerminal(); });
   if (terminalClose) terminalClose.addEventListener('click', () => setTerminalOpen(false));
-  if (terminal) setTerminalOpen(true);
+  if (terminal) { setTerminalOpen(true); runTerminal(); }
 
   const sections = document.querySelectorAll('.section, .metrics, .skills, .communitybox, .job, .card, .pub-category, .pub-feature, .life-card');
   sections.forEach(node => node.classList.add('reveal'));
