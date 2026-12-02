@@ -489,6 +489,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
 /* Always-visible compact terminal with subdued simulated activity backdrop */
 .profile-terminal{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;background:rgba(3,9,6,.88);backdrop-filter:blur(2px)}
 .profile-terminal.is-open{opacity:1;transform:translateY(0) scale(1)}
+.profile-terminal:not(.is-open){opacity:0;transform:translateY(12px) scale(.98);pointer-events:none}
 .terminal-body{position:relative;z-index:1;background:rgba(3,9,6,.64);text-shadow:0 1px 3px #000}
 .terminal-matrix{position:absolute;inset:35px 0 0;overflow:hidden;pointer-events:none;opacity:.13;color:#45e889;font:9px/1.85 ui-monospace,monospace;white-space:pre}
 .terminal-matrix pre{margin:0;padding:8px 12px;transform:translateY(-35%);animation:terminalDataFlow 24s linear infinite}
