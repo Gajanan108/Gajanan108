@@ -39,9 +39,9 @@ body{background:radial-gradient(ellipse at 75% 0%,#173b65 0%,#0a1b31 38%,#071426
 
 /* Ambient moving security telemetry behind the page content */
 .site-matrix{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;opacity:.075;color:#70c99c;font:10px/2 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre;mask-image:linear-gradient(to bottom,transparent,#000 12%,#000 88%,transparent)}
-.site-matrix pre{margin:0;padding:0 3vw;transform:translateY(-48%);animation:siteTelemetryFlow 38s linear infinite}
+.site-matrix pre{margin:0;padding:0 3vw;transform:translateY(-48%);animation:siteTelemetryFlow 30s ease-in-out infinite alternate}
 @keyframes siteTelemetryFlow{from{transform:translateY(-48%)}to{transform:translateY(0)}}
-body>*:not(.site-matrix){position:relative;z-index:1}
+body>*:not(.site-matrix):not(.profile-terminal):not(.terminal-launcher){position:relative;z-index:1}
 .terminal-matrix{opacity:.23}
 .terminal-body{background:rgba(3,9,6,.48)}
 @media(max-width:600px){.site-matrix{opacity:.045}.terminal-matrix{opacity:.16}}
