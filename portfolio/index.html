@@ -442,6 +442,49 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
 .teaching-photo{object-position:center 36%}
 @media(max-width:600px){.eyebrow{font-size:9px;padding:7px 10px}.heading h2,.skills h2,.community h2,.footer h2{font-size:clamp(37px,10vw,46px)}}
 
+
+/* Latest Medium articles: editorial thumbnail previews */
+.latest-writing{margin:30px 0 44px;padding:24px;border:1px solid #355b7e;border-radius:18px;background:linear-gradient(145deg,#102b49,#0a1d32)}
+.latest-writing-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.latest-writing-head h3{margin:3px 0 0;color:#f1f7ff;font-size:20px}
+.latest-writing-head>a{margin-left:auto;color:#9bd2ff;font-size:11px;font-weight:800}
+.latest-pulse{width:10px;height:10px;border-radius:50%;background:#51d59b;box-shadow:0 0 0 5px #51d59b20}
+.latest-writing-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.latest-article{min-width:0;overflow:hidden;border:1px solid #355777;border-radius:13px;background:#0b2037;transition:transform .2s,border-color .2s}
+.latest-article:hover{transform:translateY(-4px);border-color:#9bd2ff}
+.latest-thumb{height:178px;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;color:#f4f8ff}
+.thumb-kicker,.thumb-foot{font-size:8px;letter-spacing:.16em;font-weight:800;position:relative;z-index:1}
+.latest-thumb strong{font-size:21px;line-height:1.03;letter-spacing:-.045em;position:relative;z-index:1}
+.latest-thumb strong small{font-size:13px;color:#a9d9ff}
+.thumb-art{position:absolute;right:15px;top:35px;width:95px;height:95px;border:1px solid #c9e6ff88;border-radius:50%;display:grid;place-items:center;background:#ffffff0b;box-shadow:0 0 0 12px #ffffff08,0 0 0 26px #ffffff05}
+.thumb-art b{font-size:34px;color:#d8efff}
+.thumb-art em{position:absolute;right:3px;bottom:7px;font-style:normal;font-size:26px;color:#7bffbd}
+.thumb-art i{position:absolute;inset:13px;border:1px dashed #b5dcff88;border-radius:50%}
+.thumb-accelerator{background:radial-gradient(circle at 80% 38%,#397eb5 0,#173e68 35%,#0a2039 78%)}
+.thumb-judgement{background:radial-gradient(circle at 78% 38%,#287e70 0,#174b50 35%,#0a2537 78%)}
+.thumb-cyber{background:radial-gradient(circle at 78% 38%,#a63b47 0,#4b2947 35%,#0b2038 78%)}
+.latest-article-copy{padding:15px}
+.latest-article-copy>small{font-size:8px;letter-spacing:.11em;color:#8ecaff;font-weight:800}
+.latest-article-copy h4{font-size:14px;line-height:1.4;color:#f1f7ff;margin:8px 0}
+.latest-article-copy p{font-size:11px;line-height:1.65;color:#afc4dc;margin:0 0 12px}
+.latest-article-copy>span{font-size:10px;font-weight:800;color:#8fcaff}
+@media(max-width:800px){.latest-writing-grid{grid-template-columns:1fr}.latest-thumb{height:165px}.latest-writing{padding:17px}}
+/* Compact, illustrative terminal widget for the profile page */
+.profile-terminal{position:fixed;z-index:1000;left:22px;bottom:76px;width:min(390px,calc(100vw - 32px));border:1px solid #3a6c56;border-radius:12px;overflow:hidden;background:#050a08;box-shadow:0 18px 55px #000a;color:#d5f7df;font-family:ui-monospace,SFMono-Regular,Consolas,monospace;opacity:0;transform:translateY(12px) scale(.98);pointer-events:none;transition:opacity .22s,transform .22s}
+.profile-terminal.is-open{opacity:1;transform:translateY(0) scale(1);pointer-events:auto}
+.terminal-title{height:35px;display:flex;align-items:center;gap:10px;padding:0 11px;background:#101b16;border-bottom:1px solid #284b39;color:#b5cbbb;font-size:10px}
+.terminal-lights{display:flex;gap:5px}.terminal-lights i{width:8px;height:8px;border-radius:50%;background:#ff625c}.terminal-lights i:nth-child(2){background:#f4c04f}.terminal-lights i:nth-child(3){background:#49c978}
+.terminal-close{margin-left:auto;background:none;border:0;color:#b8d5c2;font-size:19px;cursor:pointer}
+.terminal-body{padding:14px 15px 12px;font-size:10px;line-height:1.75}
+.terminal-line{margin-top:5px;color:#e7f6ec;white-space:normal}.term-prompt{color:#62e99b}.term-green{color:#65ef9b}.term-red{color:#ff7777}.term-muted,.term-note{color:#7f9d8a}.term-result{color:#c0e8ce;padding-left:8px}
+.term-note{margin-top:10px;padding-top:8px;border-top:1px solid #1c3929;font-size:9px}
+.terminal-cursor{display:inline-block;width:7px;height:12px;vertical-align:middle;background:#69ed9d;animation:terminalBlink 1s steps(2,start) infinite}
+@keyframes terminalBlink{to{visibility:hidden}}
+.terminal-launcher{position:fixed;z-index:1001;left:22px;bottom:20px;display:flex;align-items:center;gap:9px;padding:10px 14px;border:2px solid #fff;border-radius:9px;background:#07150f;color:#e9fff0;font:700 10px ui-monospace,monospace;cursor:pointer}
+.terminal-launcher span{color:#63ee9a;font-size:14px}
+@media(max-width:600px){.profile-terminal{left:12px;bottom:68px;width:calc(100vw - 24px)}.terminal-launcher{left:12px;bottom:12px}.terminal-body{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.terminal-cursor{animation:none}}
+
 </style>
 </head>
 <body>
@@ -456,6 +499,24 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
 <section class="section shell" id="work"><div class="heading"><div class="eyebrow">04 / SELECTED WORK</div><h2>Research, tools &amp;<br><em>security engineering.</em></h2><p>Initiatives focused on making AI and software ecosystems more resilient.</p></div><div class="projects"><article class="card"><div class="index">PROJECT / 01</div><div class="symbol">◈</div><h3>AI/LLM &amp; ML Security Testing Framework</h3><p>A Python-based framework for adversarial robustness testing, explainability and drift detection. Integrates Garak, Giskard, TextAttack, LIME and Evidently AI, with automated PII detection.</p><div class="cardfoot"><span>AI SECURITY, PYTHON</span><span>01</span></div></article><article class="card"><div class="index">PROJECT / 02</div><div class="symbol">⌁</div><h3>ShadowScan</h3><p>AI/ML supply-chain security scanner designed to identify undisclosed or embedded AI/ML models inside Android APK and iOS IPA packages.</p><div class="cardfoot"><span>MOBILE, SUPPLY CHAIN</span><span>02</span></div></article><article class="card"><div class="index">FOCUS AREAS</div><div class="symbol">⌘</div><h3>AI Agent &amp; Skill Security</h3><p>Exploring prompt and tool boundaries, agent abuse paths, skill-template supply-chain risks and practical testing approaches for agentic systems.</p><div class="cardfoot"><span>AGENTIC AI, RESEARCH</span><span>03</span></div></article></div><p class="note">Project descriptions summarize work and initiatives; implementation details and internal materials are intentionally not published.</p></section>
 <section class="section shell" id="writing">
 <div class="heading"><div class="eyebrow">06 / IDEAS & PUBLICATIONS</div><h2>Thinking aloud.<br><em>Sharing what I learn.</em></h2><p>Selected writing on AI security, real-world attack paths, cybersecurity foundations and the habits that make better security engineers. Ranked reading recommendations, grouped by theme.</p></div>
+
+<div class="latest-writing">
+ <div class="latest-writing-head"><span class="latest-pulse"></span><div><div class="pub-kicker">LATEST ARTICLES</div><h3>Fresh from Medium</h3></div><a href="https://medium.com/@gajanan1303" target="_blank" rel="noopener">All writing ↗</a></div>
+ <div class="latest-writing-grid">
+  <a class="latest-article" href="https://medium.com/towards-artificial-intelligence/ai-gives-you-the-accelerator-but-do-we-know-where-we-are-going-26c400b01c37" target="_blank" rel="noopener">
+   <div class="latest-thumb thumb-accelerator" aria-label="Article thumbnail preview: AI gives you the accelerator"><span class="thumb-kicker">TOWARDS AI</span><span class="thumb-art"><i></i><b>AI</b><em>↗</em></span><strong>THE ACCELERATOR<br><small>NEEDS DIRECTION</small></strong><span class="thumb-foot">THINK • BUILD • UNDERSTAND</span></div>
+   <div class="latest-article-copy"><small>AI • THINKING • CAREER</small><h4>AI Gives You the Accelerator. But Do We Know Where We Are Going?</h4><p>AI can increase speed, but understanding the problem and choosing the direction still matter.</p><span>Read on Medium ↗</span></div>
+  </a>
+  <a class="latest-article" href="https://medium.com/generative-ai/the-most-underrated-ai-skill-knowing-when-not-to-use-ai-e9ab7752b021" target="_blank" rel="noopener">
+   <div class="latest-thumb thumb-judgement" aria-label="Article thumbnail preview: knowing when not to use AI"><span class="thumb-kicker">GENERATIVE AI</span><span class="thumb-art"><i></i><b>AI?</b><em>✓</em></span><strong>KNOW WHEN<br><small>NOT TO USE AI</small></strong><span class="thumb-foot">GOOD ENGINEERING = GOOD JUDGMENT</span></div>
+   <div class="latest-article-copy"><small>AI ENGINEERING • JUDGMENT</small><h4>The Most Underrated AI Skill: Knowing When Not to Use AI</h4><p>Choose deterministic software for clear rules, and use AI where uncertainty and context add value.</p><span>Read on Medium ↗</span></div>
+  </a>
+  <a class="latest-article" href="https://medium.com/h7w/ai-is-the-best-thing-to-happen-to-cyber-security-8b818f3f936b" target="_blank" rel="noopener">
+   <div class="latest-thumb thumb-cyber" aria-label="Article thumbnail preview: AI and cybersecurity"><span class="thumb-kicker">T3CH • CYBERSECURITY</span><span class="thumb-art"><i></i><b>AI</b><em>⌁</em></span><strong>AI × CYBER<br><small>A NEW OPPORTUNITY</small></strong><span class="thumb-foot">SECURITY MUST EVOLVE</span></div>
+   <div class="latest-article-copy"><small>CYBERSECURITY • AI SECURITY</small><h4>AI Is the Best Thing to Happen to Cyber Security</h4><p>As AI adoption grows, so do the systems, integrations and risks that security teams need to understand.</p><span>Read on Medium ↗</span></div>
+  </a>
+ </div>
+</div>
 <div class="pub-feature">
  <div class="pub-feature-icon">⚡</div><div class="pub-feature-copy"><div class="pub-kicker">EDITOR'S PICK, RANK #1</div><h3>The AI Agent That Was Supposed to Take a Cybersecurity Test Ended Up Hacking Hugging Face</h3><p>A deep dive into an autonomous agent incident, showing how persistence, unintended communication paths and ordinary infrastructure weaknesses can combine into real-world impact.</p><a href="https://medium.com/towards-artificial-intelligence/the-ai-agent-that-was-supposed-to-take-a-cybersecurity-test-ended-up-hacking-hugging-face-655c8df8fa2b" target="_blank" rel="noopener">Read the featured article <span>↗</span></a></div>
 </div>
@@ -511,6 +572,22 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
  </a>
 </aside>
 
+
+<div class="profile-terminal" id="profile-terminal" aria-label="Interactive security profile terminal">
+ <div class="terminal-title"><span class="terminal-lights"><i></i><i></i><i></i></span><span>gajanan@security-profile:~</span><button type="button" class="terminal-close" id="terminal-close" aria-label="Close terminal">×</button></div>
+ <div class="terminal-body"><div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> whoami</div>
+ <div class="term-green">Gajanan Tayde</div><div class="term-muted">Application Security | AI Security | Research</div>
+ <div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> ./show-skills.sh</div>
+ <div class="term-green">[+] Security capabilities found</div>
+ <div class="term-result">SAST · DAST · SCA · MAST · VAPT</div><div class="term-result">API Security · Web · Mobile</div>
+ <div class="term-result">LLM Security · AI Red Teaming</div><div class="term-result">Garak · PyRIT · Promptfoo · IBM ART</div>
+ <div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> nmap --profile skills</div>
+ <div class="term-red">[!] Demo mode: no network scan executed</div><div class="term-green">[+] Profile inventory complete</div>
+ <div class="terminal-line terminal-last"><span class="term-prompt">gajanan@profile:~$</span> <span class="terminal-cursor"></span></div>
+ <div class="term-note">Illustrative profile terminal. Not a live scan.</div></div>
+</div>
+<button class="terminal-launcher" id="terminal-launcher" type="button" aria-controls="profile-terminal" aria-expanded="false"><span>$_</span> Open security terminal</button>
+
 <script>
 (() => {
   const toggle = document.querySelector('.menu-toggle');
@@ -527,6 +604,19 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
       toggle.textContent = 'Menu ☰';
     }));
   }
+
+  const terminal = document.getElementById('profile-terminal');
+  const terminalLauncher = document.getElementById('terminal-launcher');
+  const terminalClose = document.getElementById('terminal-close');
+  const setTerminalOpen = open => {
+    if (!terminal || !terminalLauncher) return;
+    terminal.classList.toggle('is-open', open);
+    terminalLauncher.setAttribute('aria-expanded', String(open));
+    terminalLauncher.innerHTML = open ? '<span>$_</span> Close terminal' : '<span>$_</span> Open security terminal';
+  };
+  if (terminalLauncher) terminalLauncher.addEventListener('click', () => setTerminalOpen(!terminal.classList.contains('is-open')));
+  if (terminalClose) terminalClose.addEventListener('click', () => setTerminalOpen(false));
+
   const sections = document.querySelectorAll('.section, .metrics, .skills, .communitybox, .job, .card, .pub-category, .pub-feature, .life-card');
   sections.forEach(node => node.classList.add('reveal'));
   if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
