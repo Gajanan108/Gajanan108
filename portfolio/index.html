@@ -485,6 +485,19 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
 @media(max-width:600px){.profile-terminal{left:12px;bottom:68px;width:calc(100vw - 24px)}.terminal-launcher{left:12px;bottom:12px}.terminal-body{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.terminal-cursor{animation:none}}
 
+
+/* Always-visible compact terminal with subdued simulated activity backdrop */
+.profile-terminal{opacity:1;transform:translateY(0) scale(1);pointer-events:auto;background:rgba(3,9,6,.88);backdrop-filter:blur(2px)}
+.profile-terminal.is-open{opacity:1;transform:translateY(0) scale(1)}
+.terminal-body{position:relative;z-index:1;background:rgba(3,9,6,.64);text-shadow:0 1px 3px #000}
+.terminal-matrix{position:absolute;inset:35px 0 0;overflow:hidden;pointer-events:none;opacity:.13;color:#45e889;font:9px/1.85 ui-monospace,monospace;white-space:pre}
+.terminal-matrix pre{margin:0;padding:8px 12px;transform:translateY(-35%);animation:terminalDataFlow 24s linear infinite}
+@keyframes terminalDataFlow{from{transform:translateY(-35%)}to{transform:translateY(0)}}
+.terminal-close{width:28px;height:25px;border:1px solid #8ce9ad;border-radius:5px;color:#baffce;font-size:18px;line-height:1}
+.terminal-launcher[hidden]{display:none}
+@media(max-width:600px){.profile-terminal{bottom:16px;left:10px;width:min(360px,calc(100vw - 20px));max-height:48vh}.terminal-body{max-height:calc(48vh - 35px);overflow:auto}.terminal-matrix{opacity:.09}}
+@media(prefers-reduced-motion:reduce){.terminal-matrix pre{animation:none;transform:none}.terminal-cursor{animation:none}}
+
 </style>
 </head>
 <body>
@@ -573,9 +586,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
 </aside>
 
 
-<div class="profile-terminal" id="profile-terminal" aria-label="Interactive security profile terminal">
- <div class="terminal-title"><span class="terminal-lights"><i></i><i></i><i></i></span><span>gajanan@security-profile:~</span><button type="button" class="terminal-close" id="terminal-close" aria-label="Close terminal">×</button></div>
- <div class="terminal-body"><div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> whoami</div>
+<div class="profile-terminal is-open" id="profile-terminal" aria-label="Interactive security profile terminal">
+ <div class="terminal-title"><span class="terminal-lights"><i></i><i></i><i></i></span><span>gajanan@security-profile:~</span><button type="button" class="terminal-close" id="terminal-close" aria-label="Collapse terminal">−</button></div>
+ <div class="terminal-matrix" aria-hidden="true"><pre>01001010 10110101 11001010\n[+] session initialized\n0x7ffd2a 0x00ff12 0xab90cd\nTRANSFER :: 192.0.2.10 → 198.51.100.7\nTLS handshake ........ OK\nENUMERATING MODULES ...\n10101001 00110101 01001010\n[+] checksum verified\nPACKET FLOW :: SIMULATED\nACCESS REVIEW ........ PASS\n0x41 0x49 0x53 0x45 0x43\nSYNC :: COMPLETE</pre></div><div class="terminal-body"><div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> whoami</div>
  <div class="term-green">Gajanan Tayde</div><div class="term-muted">Application Security | AI Security | Research</div>
  <div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> ./show-skills.sh</div>
  <div class="term-green">[+] Security capabilities found</div>
@@ -584,7 +597,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
  <div class="terminal-line"><span class="term-prompt">gajanan@profile:~$</span> nmap --profile skills</div>
  <div class="term-red">[!] Demo mode: no network scan executed</div><div class="term-green">[+] Profile inventory complete</div>
  <div class="terminal-line terminal-last"><span class="term-prompt">gajanan@profile:~$</span> <span class="terminal-cursor"></span></div>
- <div class="term-note">Illustrative profile terminal. Not a live scan.</div></div>
+ <div class="term-note">Simulated terminal animation for visual effect. No live scans or data transfers.</div></div>
 </div>
 <button class="terminal-launcher" id="terminal-launcher" type="button" aria-controls="profile-terminal" aria-expanded="false"><span>$_</span> Open security terminal</button>
 
@@ -612,10 +625,12 @@ a:focus-visible,button:focus-visible{outline:3px solid #8bcaff;outline-offset:4p
     if (!terminal || !terminalLauncher) return;
     terminal.classList.toggle('is-open', open);
     terminalLauncher.setAttribute('aria-expanded', String(open));
-    terminalLauncher.innerHTML = open ? '<span>$_</span> Close terminal' : '<span>$_</span> Open security terminal';
+    terminalLauncher.innerHTML = '<span>$_</span> Show security terminal';
+    terminalLauncher.hidden = open;
   };
-  if (terminalLauncher) terminalLauncher.addEventListener('click', () => setTerminalOpen(!terminal.classList.contains('is-open')));
+  if (terminalLauncher) terminalLauncher.addEventListener('click', () => setTerminalOpen(true));
   if (terminalClose) terminalClose.addEventListener('click', () => setTerminalOpen(false));
+  if (terminal) setTerminalOpen(true);
 
   const sections = document.querySelectorAll('.section, .metrics, .skills, .communitybox, .job, .card, .pub-category, .pub-feature, .life-card');
   sections.forEach(node => node.classList.add('reveal'));
